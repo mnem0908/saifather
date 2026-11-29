@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://governmental-epa-concentrations-player.trycloudflare.com
+الرابط الحالي المباشر: https://packaging-served-transition-olympic.trycloudflare.com
 
-آخر تحديث: 2026-11-28 19:39 UTC — تشغيل رقم 46182141699
+آخر تحديث: 2026-11-29 00:59 UTC — تشغيل رقم 46208907571
