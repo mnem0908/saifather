@@ -2,6 +2,7 @@
 """Text-to-speech with precise sync: Gemini / Groq (Orpheus) / OpenAI-compatible, sentence-level synthesis, word timings (native -> ASR -> proportional)."""
 import os, re, io, json, time, base64, subprocess, threading, difflib, unicodedata, uuid, traceback, shutil, tempfile
 import requests
+import hashlib
 from flask import request, jsonify
 
 
@@ -39,6 +40,233 @@ def available(P):
         out.append({"id": "openai", "label": "OpenAI / متوافق", "native": False})
     return out
 
+
+# ------------------------------------------------------------------ Gemini: عدة مفاتيح + تبديل تلقائي عند انتهاء الحصة
+# المفتاح الأول يُستخدم حتى تنتهي حصته (429) أو يُرفض، فينتقل الموقع للتالي فوراً، ويعود للأول عند تجدد الحصة.
+GEMINI_MAX_KEYS = 20
+_GK_LOCK = threading.Lock()
+_GK_COOL = {}   # (fingerprint, model) -> {"until": ts, "why": str}   حصة منتهية مؤقتاً (لكل موديل على حدة)
+_GK_BAD = {}    # fingerprint -> {"until": ts, "why": str, "msg": str}  مفتاح مرفوض / مشروع موقوف
+_GK_STAT = {}   # fingerprint -> {"ok": ts, "uses": n}
+
+
+def gemini_split(raw):
+    """'k1\nk2, k3' -> ['k1', 'k2', 'k3'] (الترتيب محفوظ، بلا تكرار)"""
+    out = []
+    for k in re.split(r"[\s,;]+", str(raw or "")):
+        k = k.strip()
+        if k and k not in out:
+            out.append(k)
+    return out[:GEMINI_MAX_KEYS]
+
+
+def gemini_fp(key):
+    return hashlib.sha256(key.encode("utf-8")).hexdigest()[:10]
+
+
+def gemini_keys(P):
+    return gemini_split(P.setting("gemini_key"))
+
+
+def _pt_midnight_wait():
+    """Google تجدّد الحصة اليومية عند منتصف الليل بتوقيت المحيط الهادئ"""
+    try:
+        import datetime as _dt
+        from zoneinfo import ZoneInfo
+        now = _dt.datetime.now(ZoneInfo("America/Los_Angeles"))
+        nxt = (now + _dt.timedelta(days=1)).replace(hour=0, minute=0, second=5, microsecond=0)
+        return max(60.0, (nxt - now).total_seconds())
+    except Exception:
+        return 3600.0
+
+
+def _gem_cool_secs(r, raw):
+    if re.search(r"PerDay|per day|daily", raw or "", re.I):
+        return _pt_midnight_wait(), "الحصة اليومية انتهت"
+    m = re.search(r'retryDelay"?\s*:\s*"?(\d+(?:\.\d+)?)s', raw or "")
+    if m:
+        return min(900.0, float(m.group(1)) + 2.0), "حد الدقيقة"
+    try:
+        ra = float(r.headers.get("retry-after", ""))
+        return min(900.0, ra + 1.0), "حد الدقيقة"
+    except Exception:
+        pass
+    return 65.0, "حد الاستخدام مؤقتاً"
+
+
+def _gem_ready(fp, model):
+    now = time.time()
+    with _GK_LOCK:
+        b = _GK_BAD.get(fp)
+        if b and b["until"] > now:
+            return False
+        c = _GK_COOL.get((fp, model))
+        if c and c["until"] > now:
+            return False
+    return True
+
+
+def _gem_mark_ok(fp, model):
+    with _GK_LOCK:
+        st = _GK_STAT.setdefault(fp, {"ok": 0, "uses": 0})
+        st["ok"] = time.time(); st["uses"] += 1
+        _GK_COOL.pop((fp, model), None)
+        _GK_BAD.pop(fp, None)
+
+
+def _gem_mark_cool(fp, model, secs, why):
+    with _GK_LOCK:
+        _GK_COOL[(fp, model)] = {"until": time.time() + secs, "why": why}
+
+
+def _gem_mark_bad(fp, secs, why, msg):
+    with _GK_LOCK:
+        _GK_BAD[fp] = {"until": time.time() + secs, "why": why, "msg": msg}
+
+
+def gemini_status_for(keys, model=""):
+    """حالة كل مفتاح للواجهة (بدون كشف المفتاح): ready / cooldown / invalid"""
+    model = model or GEMINI_MODELS[0]
+    now = time.time(); out = []
+    for k in keys:
+        fp = gemini_fp(k)
+        with _GK_LOCK:
+            b = _GK_BAD.get(fp); c = _GK_COOL.get((fp, model)); st = dict(_GK_STAT.get(fp, {}))
+        if b and b["until"] > now:
+            state, why, wait = "invalid", b["why"], int(b["until"] - now)
+        elif c and c["until"] > now:
+            state, why, wait = "cooldown", c["why"], int(c["until"] - now)
+        else:
+            state, why, wait = "ready", "", 0
+        out.append({"id": fp, "tail": k[-4:], "state": state, "why": why, "wait": wait, "uses": st.get("uses", 0)})
+    return out
+
+
+def _gem_soonest(keys, models):
+    """أقرب مدة (ثوانٍ) يصبح فيها أي مفتاح صالحاً — None إن كانت كلها مرفوضة"""
+    now = time.time(); best = None
+    for k in keys:
+        fp = gemini_fp(k)
+        with _GK_LOCK:
+            b = _GK_BAD.get(fp)
+            if b and b["until"] > now:
+                continue
+            for m in models:
+                c = _GK_COOL.get((fp, m))
+                w = max(0.0, c["until"] - now) if c else 0.0
+                best = w if best is None else min(best, w)
+    return best
+
+
+def _gem_summary(keys, models, last):
+    st = gemini_status_for(keys, models[0] if models else "")
+    n = len(keys)
+    bad = [x for x in st if x["state"] == "invalid"]
+    if n and len(bad) == n:
+        with _GK_LOCK:
+            msg = (_GK_BAD.get(gemini_fp(keys[0])) or {}).get("msg") or last or "Gemini: المفتاح مرفوض"
+        return msg if n == 1 else f"Gemini: كل المفاتيح ({n}) مرفوضة من Google — {msg}"
+    waits = [x["wait"] for x in st if x["state"] == "cooldown"]
+    if waits and len(waits) + len(bad) == n:
+        mins = max(1, int(min(waits) / 60 + 0.99))
+        return (f"Gemini: كل المفاتيح ({n}) استنفدت حصتها حالياً — يعود أقربها بعد ≈{mins} دقيقة. "
+                "أضف مفتاحاً آخر (يفضّل من مشروع Google مختلف) أو اختر Groq.") if n > 1 else \
+               (f"Gemini: انتهت حصة المفتاح — يعود بعد ≈{mins} دقيقة. أضف مفتاحاً ثانياً ليبدّل الموقع بينهما تلقائياً.")
+    return last or "Gemini: فشل التوليد"
+
+
+def _gemini_call(key, model, body):
+    """طلب واحد لمفتاح واحد. يرجع {"kind": ok|quota|bad_key|model|fatal|transient, ...}"""
+    last = "Gemini: فشل التوليد"
+    for attempt in range(3):
+        try:
+            r = requests.post(f"{GEMINI_BASE}/models/{model}:generateContent", headers={"x-goog-api-key": key, "Content-Type": "application/json"}, json=body, timeout=150)
+        except requests.RequestException as e:
+            last = f"Gemini: تعذّر الاتصال ({str(e)[:80]})"; time.sleep(1.5 * (attempt + 1)); continue
+        if r.status_code == 200:
+            got = _gemini_pcm(r.json())
+            if got:
+                return {"kind": "ok", "pcm": got}
+            last = f"Gemini ({model}): لم يرجع صوتاً"; time.sleep(1.0 + attempt); continue
+        msg = _api_msg(r)
+        last = f"Gemini HTTP {r.status_code} ({model}): {msg}"
+        if r.status_code in (400, 401, 403) and re.search(r"suspend|api key|permission|denied|invalid", msg, re.I):
+            if re.search(r"suspend", msg, re.I):
+                return {"kind": "bad_key", "secs": 86400, "why": "المشروع موقوف من Google",
+                        "msg": "Gemini: Google أوقفت هذا المشروع/الحساب (CONSUMER_SUSPENDED) — مفتاح جديد من نفس المشروع سيفشل أيضاً. أنشئ المفتاح داخل مشروع جديد أو بحساب Google آخر من aistudio.google.com، أو اختر Groq"}
+            return {"kind": "bad_key", "secs": 6 * 3600, "why": "مفتاح مرفوض",
+                    "msg": "Gemini: المفتاح مرفوض من Google — تأكد أنه منسوخ كاملاً وأن Generative Language API مفعّل (" + msg[:90] + ")"}
+        if r.status_code == 429:
+            secs, why = _gem_cool_secs(r, r.text[:4000])
+            if secs <= 15 and attempt < 2:   # ازدحام لحظي: انتظر قليلاً على نفس المفتاح
+                time.sleep(secs + 0.5); continue
+            return {"kind": "quota", "secs": secs, "why": why, "msg": last}
+        if r.status_code in (500, 502, 503, 504):
+            time.sleep(2.5 * (attempt + 1)); continue
+        if r.status_code in (400, 404) and re.search(r"model|not found|not supported|unsupported", msg, re.I) and not re.search(r"api key", msg, re.I):
+            return {"kind": "model", "msg": last}
+        return {"kind": "fatal", "msg": last}
+    return {"kind": "transient", "msg": last}
+
+
+def synth_gemini(text, voice, speed, P, lang=None, style=None):
+    """Gemini TTS مع عدة مفاتيح: يجرّب بالترتيب، يتخطى المفاتيح المستنفدة/المرفوضة، ويبدّل تلقائياً."""
+    keys = gemini_keys(P)
+    if not keys:
+        raise RuntimeError("Gemini: المفتاح غير مضبوط")
+    models = [m for m in dict.fromkeys([P.setting("gemini_model") or "", *GEMINI_MODELS]) if m]
+    prompt = f"{style.strip().rstrip(':')}: {text}" if style and style.strip() else text
+    last = None
+    for rnd in range(2):
+        for model in models:
+            body = {"contents": [{"parts": [{"text": prompt}]}],
+                    "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": voice}}}}}
+            for key in keys:
+                fp = gemini_fp(key)
+                if not _gem_ready(fp, model):
+                    continue
+                res = _gemini_call(key, model, body)
+                kind = res["kind"]
+                if kind == "ok":
+                    _gem_mark_ok(fp, model)
+                    return _tempo(_wav_from_pcm(res["pcm"][0], res["pcm"][1]), speed, "wav"), None
+                last = res.get("msg") or last
+                if kind == "quota":
+                    _gem_mark_cool(fp, model, res["secs"], res["why"]); continue
+                if kind == "bad_key":
+                    _gem_mark_bad(fp, res["secs"], res["why"], res["msg"]); continue
+                if kind == "model":
+                    break  # هذا الموديل غير متاح -> الموديل التالي
+                if kind == "transient":
+                    continue  # عطل مؤقت عند Google -> جرّب المفتاح التالي
+                raise RuntimeError(last)
+        wait = _gem_soonest(keys, models)
+        if rnd == 0 and wait is not None and 0 < wait <= 30:
+            time.sleep(wait + 0.5); continue  # كل المفاتيح في استراحة قصيرة -> انتظر وأعد المحاولة مرة
+        break
+    raise RuntimeError(_gem_summary(keys, models, last))
+
+
+def test_gemini_keys(P):
+    keys = gemini_keys(P)
+    if not keys:
+        return {"ok": False, "msg": "المفتاح غير مضبوط"}
+    model = P.setting("gemini_model") or GEMINI_MODELS[0]
+    body = {"contents": [{"parts": [{"text": "Hello, this is a test."}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"], "speechConfig": {"voiceConfig": {"prebuiltVoiceConfig": {"voiceName": DEFAULT_VOICE["gemini"]["female"]}}}}}
+    parts, good = [], 0
+    for k in keys:
+        fp = gemini_fp(k); res = _gemini_call(k, model, body); kind = res["kind"]
+        if kind == "ok":
+            _gem_mark_ok(fp, model); good += 1; parts.append(f"✓ ••••{k[-4:]}")
+        elif kind == "quota":
+            _gem_mark_cool(fp, model, res["secs"], res["why"]); parts.append(f"⏳ ••••{k[-4:]} ({res['why']})")
+        elif kind == "bad_key":
+            _gem_mark_bad(fp, res["secs"], res["why"], res["msg"]); parts.append(f"✗ ••••{k[-4:]} ({res['why']})")
+        else:
+            parts.append(f"✗ ••••{k[-4:]} ({str(res.get('msg'))[:80]})")
+    head = f"Gemini يعمل ✓ — {good} من {len(keys)} مفتاح جاهز" if good else f"Gemini لا يعمل — لا يوجد مفتاح جاهز من {len(keys)}"
+    return {"ok": good > 0, "msg": head + " · " + " · ".join(parts)}
 
 
 
@@ -194,8 +422,8 @@ def _gemini_pcm(j):
     return None
 
 
-def synth_gemini(text, voice, speed, P, lang=None, style=None):
-    """Gemini TTS (generateContent -> raw PCM 24 kHz). `style` is a natural-language delivery hint, e.g. "warm, calm documentary tone"."""
+def synth_gemini_legacy(text, voice, speed, P, lang=None, style=None):
+    """[قديم - مفتاح واحد، محفوظ للرجوع] Gemini TTS (generateContent -> raw PCM 24 kHz). `style` is a natural-language delivery hint, e.g. "warm, calm documentary tone"."""
     key = P.setting("gemini_key")
     if not key:
         raise RuntimeError("Gemini: المفتاح غير مضبوط")
@@ -312,6 +540,8 @@ def test_provider(P, prov):
             return {"ok": True, "msg": f"Groq يعمل ✓ (تفريغ + صوت عربي، عيّنة {len(a) // 1024}KB)"}
         except Exception as e:
             return {"ok": True, "msg": "Groq يعمل للتفريغ ✓ — الصوت غير متاح: " + str(e)[:170]}
+    if prov == "gemini":
+        return test_gemini_keys(P)
     if prov in SYNTH:
         if not P.setting(prov + "_key"): return {"ok": False, "msg": "المفتاح غير مضبوط"}
         a, _t = SYNTH[prov]("Hello, this is a test.", DEFAULT_VOICE[prov]["female"], 1.0, P, lang="en")

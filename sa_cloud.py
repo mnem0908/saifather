@@ -281,10 +281,10 @@ def render(host, jid, d, J, props, mfile, mtype, out):
                 except Exception: pass
                 raise RuntimeError("تم الإلغاء")
             el = int(time.time() - t0)
-            if el > 3600:
+            if el > 5 * 3600:
                 try: gh.req("POST", f"/repos/{repo}/actions/runs/{run_id}/cancel", tries=1)
                 except Exception: pass
-                raise RuntimeError("انتهت مهلة الرندر السحابي (ساعة): " + str(run.get("html_url", "")))
+                raise RuntimeError("انتهت مهلة الرندر السحابي (5 ساعات): " + str(run.get("html_url", "")))
             try:
                 st_r, rj_ = gh.get(f"/repos/{repo}/actions/runs/{run_id}")
                 st_j, jj_ = gh.get(f"/repos/{repo}/actions/runs/{run_id}/jobs", {"per_page": 100})

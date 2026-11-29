@@ -1332,6 +1332,11 @@ def register(app, host):
         h = max(64, min(3840, int(d.get("height", 1920) or 1920)))
         words = [x for x in (d.get("words") or []) if isinstance(x, dict)][:6000]
         props = {"words": words, "segments": (d.get("segments") or [])[:3000]}
+        try:
+            import sa_fonts
+            code = sa_fonts.inject_html(code, os.path.join(host.W, "public"), local=False)   # الخطوط المحمّلة تظهر في المعاينة أيضاً (من رابط Google)
+        except Exception:
+            pass
         page = prepare_html(code, props, w, h, False, None)
         bridge = ("<script>addEventListener('message',function(e){var m=e.data||{};if(m.k==='init'){window.__sa.ready({fps:m.fps,total:m.total,props:m.props||{}})"
                   ".then(function(){parent.postMessage({k:'ready'},'*')})}else if(m.k==='seek'){window.__sa.seek(m.t).then(function(){parent.postMessage({k:'seeked'},'*')})}});"

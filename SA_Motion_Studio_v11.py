@@ -255,6 +255,9 @@ input[type=range]{width:100%;accent-color:var(--ac)}
 .tpls{display:flex;gap:6px;overflow-x:auto;padding:10px 12px;border-bottom:1px solid var(--line);flex-shrink:0;align-items:center}
 .tpl{flex-shrink:0;background:var(--s1);border:1px solid var(--line);border-radius:20px;padding:6px 14px;font-size:12px;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}.tpl:hover{border-color:var(--ac)}.tpl .ic{width:14px;height:14px}
 .tpl.act{border-color:var(--ac2);color:var(--ac2);margin-right:auto}
+.tpl.up{border-color:var(--ac);color:var(--ac);font-weight:700}
+textarea.code.drag{outline:2px dashed var(--ac);outline-offset:-6px}
+.gkeys{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.gk{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:14px;padding:3px 4px 3px 10px;font-size:12px;direction:ltr}.gk i{font-style:normal;color:var(--t3);direction:rtl}.gk b.ready{color:var(--ok)}.gk b.cooldown{color:var(--warn)}.gk b.invalid{color:#e5484d}.gk button{background:none;border:0;color:var(--t3);cursor:pointer;font-size:15px;padding:0 6px}
 textarea.code{flex:1;background:#0d0e11;border:none;outline:none;resize:none;padding:16px;font-family:'JetBrains Mono',monospace;font-size:13px;line-height:1.65;color:#ddd6cb;white-space:pre;overflow:auto;tab-size:2;direction:ltr}
 .edbar{height:28px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 14px;border-top:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:10.5px;color:var(--t3);direction:ltr}
 .stage{flex:1;min-height:240px;display:flex;align-items:center;justify-content:center;padding:16px;position:relative;background:#0d0e11}
@@ -323,8 +326,8 @@ textarea.code{background:#fffdfb;color:#3b2a22}.edbar{background:#fff}
 <a class="mi2" id="adminBtn" href="/admin" style="display:none"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg>لوحة الإدارة</a>
 <a class="mi2 dg" href="/logout"><svg class="ic" viewBox="0 0 24 24"><path d="M9 4H5v16h4M16 8l4 4-4 4M20 12H9"/></svg>تسجيل الخروج</a></div></div></div></div>
 <div class="mdl" id="keysMdl"><div class="bx"><h2>🔑 مفاتيحي الخاصة</h2><div class="sub">أضف مفاتيحك الشخصية لتُستخدم بدل مفاتيح الموقع في حسابك فقط. تُحفظ مشفّرة ولا تظهر لأحد.</div>
-<div class="kr"><label><span>Gemini — صوت التعليق (TTS)</span><span class="st" id="kgm_st"></span></label><input class="in" id="kgm" dir="ltr" type="password" autocomplete="off" placeholder="AIza..."></div>
-<div class="hint" style="margin:6px 0 8px;line-height:1.9">مفتاح Gemini API من Google AI Studio. يولّد التعليق الصوتي بأصوات كثيرة ويقرأ العربية بحسب سياق النص.</div>
+<div class="kr"><label><span>Gemini — صوت التعليق (TTS)</span><span class="st" id="kgm_st"></span></label><div class="gkeys" id="kgm_list"></div><textarea class="in" id="kgm" dir="ltr" rows="3" autocomplete="off" spellcheck="false" placeholder="الصق مفتاحاً أو أكثر — كل مفتاح في سطر"></textarea></div>
+<div class="hint" style="margin:6px 0 8px;line-height:1.9">مفتاح Gemini API من Google AI Studio. يولّد التعليق الصوتي بأصوات كثيرة ويقرأ العربية بحسب سياق النص.<br><b>عدة مفاتيح:</b> أضف أكثر من مفتاح (الأفضل من مشاريع Google مختلفة). يستخدم الموقع الأول، وإذا انتهت حصته أو رُفض ينتقل فوراً للتالي ويعود له عند تجدد الحصة. اكتب <code>-</code> لحذف الكل، أو اضغط × بجانب مفتاح لحذفه.</div>
 <div class="kr" style="margin-top:8px"><label><span>Freesound — المؤثرات والموسيقى</span><span class="st" id="kf_st"></span></label><input class="in" id="kf" dir="ltr" type="password" autocomplete="off" placeholder="الصق API Key"></div>
 <details class="kr"><summary style="cursor:pointer;color:var(--t3);font-size:12px">مفاتيح اختيارية</summary>
 <label style="margin-top:8px"><span>Groq (تفريغ + صوت عربي)</span><span class="st" id="kg_st"></span></label><input class="in" id="kg" dir="ltr" type="password" autocomplete="off" placeholder="gsk_...">
@@ -368,7 +371,7 @@ textarea.code{background:#fffdfb;color:#3b2a22}.edbar{background:#fff}
   <div class="hint">المزامنة ذكية: اكتب في الكود مؤثراً عند ثانية أو كلمة محددة وسيُوضع بدقة (مثال أدناه). يمكنك أيضاً كتابة <code>export const SFX = [{ t: 1.2, kind: "pop" }]</code> في الكود للتحكم اليدوي. الأنواع: whoosh · pop · impact · rise · ding · typing · click · bass · glitch · shine · tick</div></div>
 </div></div>
 <div class="panel" id="p-code"><div class="ph"><svg class="ic" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg>Motion.tsx</div>
- <div class="tpls"><div class="tpl" data-t="showcase">عرض بانتقالات</div><div class="tpl" data-t="captions">ترجمة تيك توك</div><div class="tpl" data-t="videoedit">مونتاج احترافي</div>
+ <div class="tpls"><div class="tpl up" id="upBtn" role="button" tabindex="0"><svg class="ic" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></svg>رفع ملف</div><div class="tpl up" id="fontBtn" role="button" tabindex="0" title="يحمّل الخطوط المذكورة في الكود (Google Fonts) لاستخدامها في الرندر"><svg class="ic" viewBox="0 0 24 24"><path d="M4 20 10 4l6 16M6.5 14h7M19 8v12M16 11h6"/></svg>تحميل الخطوط</div><input type="file" id="codeFile" style="display:none"><div class="tpl" data-t="showcase">عرض بانتقالات</div><div class="tpl" data-t="captions">ترجمة تيك توك</div><div class="tpl" data-t="videoedit">مونتاج احترافي</div>
  <div class="tpl act" id="checkBtn"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg>فحص وإصلاح</div></div>
  <textarea class="code" id="code" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off"></textarea>
  <div class="edbar"><span id="pos">Ln 1</span><span id="saved"></span><span>Ctrl+S · Ctrl+Enter render</span></div></div>
@@ -394,7 +397,12 @@ const S={media:null,sel:[],words:[],segments:[],job:null,gpu:null};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
 const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
-const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){try{localStorage.removeItem(k)}catch(e2){}}};
+const idb={db:null,open(){return this.db||(this.db=new Promise((res,rej)=>{try{const q=indexedDB.open('sa_studio',1);q.onupgradeneeded=()=>q.result.createObjectStore('kv');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}}))},
+ async get(k){try{const d=await this.open();return await new Promise((res,rej)=>{const r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}catch(e){return null}},
+ async set(k,v){try{const d=await this.open();return await new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res(true);t.onerror=()=>rej(t.error)})}catch(e){return false}}};
+window.idb=idb;let idbT=null,codeT=0;
+function idbSaveSoon(){clearTimeout(idbT);idbT=setTimeout(()=>idb.set('code',{v:code.value,t:codeT}),800)}
 function num(v,d){if(v==null)return d;let s=String(v).trim().replace(/[\u0660-\u0669]/g,c=>c.charCodeAt(0)-0x660).replace(/[\u06F0-\u06F9]/g,c=>c.charCodeAt(0)-0x6F0).replace(/[\u066B\u066C,\u060C]/g,'.').replace(/[^\d.\-]/g,'');
  const p=s.split('.');if(p.length>2)s=p[0]+'.'+p.slice(1).join('');const n=parseFloat(s);return isFinite(n)?n:d}
 const fmtT=t=>{const m=Math.floor(t/60),s=t-m*60;return String(m).padStart(2,'0')+':'+s.toFixed(2).padStart(5,'0')};
@@ -418,7 +426,7 @@ function saveCfg(){const c={};CFG_IDS.forEach(i=>c[i]=$(i).value);c.voice=$('voi
 function loadCfg(){try{const c=JSON.parse(lsGet('sa_cfg')||'{}');CFG_IDS.forEach(i=>{if(c[i]!=null&&c[i]!=='')$(i).value=c[i]});
  if(c.voice===false)$('voiceTg').classList.remove('on');if(c.cloud===false)$('cloudTg').classList.remove('on');if(c.sfx===false)$('sfxTg').classList.remove('on');if(c.music)$('musicTg').classList.add('on');$('musicOpts').style.display=$('musicTg').classList.contains('on')?'block':'none'}catch(e){}}
 function getFps(){return clamp(Math.round(num($('fps').value,30)),1,120)}
-function getDur(){return clamp(num($('dur').value,10),0.5,900)}
+function getDur(){return clamp(num($('dur').value,10),0.5,7200)}
 function totalFrames(){return Math.max(1,Math.round(getDur()*getFps()))}
 function syncTime(fromStillText){
  const fps=getFps(),dur=getDur(),frames=totalFrames(),mx=(frames-1)/fps;
@@ -430,7 +438,7 @@ function syncTime(fromStillText){
  r.value=String(t);$('stillInfo').textContent=`إطار ${Math.round(t*fps)} / ${frames-1} · ${fmtT(t)}`;
  document.querySelectorAll('#qk .qc').forEach(q=>q.classList.toggle('on',q.dataset.v!=='media'&&Math.abs(+q.dataset.v-dur)<0.005||(q.dataset.v==='media'&&S.media&&Math.abs(S.media.duration-dur)<0.01)));
 }
-function setDur(v){$('dur').value=String(Math.round(clamp(v,0.5,900)*100)/100);syncTime();saveCfg()}
+function setDur(v){$('dur').value=String(Math.round(clamp(v,0.5,7200)*100)/100);syncTime();saveCfg()}
 $('dur').addEventListener('input',()=>{syncTime();saveCfg()});
 $('dur').addEventListener('change',()=>setDur(getDur()));
 $('dur').addEventListener('keydown',e=>{if(e.key==='ArrowUp'){e.preventDefault();setDur(getDur()+1)}else if(e.key==='ArrowDown'){e.preventDefault();setDur(getDur()-1)}});
@@ -454,24 +462,58 @@ $('th').oninput=()=>{$('thv').textContent=$('th').value+'dB';saveCfg()};
 $('msil').oninput=()=>{$('msv').textContent=(+$('msil').value).toFixed(2)+'ث';saveCfg()};
 let rgT;$('mw').oninput=()=>{$('mwv').textContent=$('mw').value;saveCfg();clearTimeout(rgT);rgT=setTimeout(regroup,350)};
 const code=$('code');
-let psT;function pushState(){clearTimeout(psT);psT=setTimeout(()=>{try{fetch('/api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code.value,cfg:JSON.parse(lsGet('sa_cfg')||'{}')})}).catch(()=>{})}catch(e){}},3000)}
-function save(){lsSet('code',code.value);pushState();$('saved').textContent='saved';setTimeout(()=>$('saved').textContent='',1200)}
+let psT,lastPush=null;function pushState(){clearTimeout(psT);psT=setTimeout(()=>{if(code.value===lastPush)return;lastPush=code.value;try{fetch('/api/state',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:code.value,cfg:JSON.parse(lsGet('sa_cfg')||'{}')})}).then(async r=>{if(!r.ok){lastPush=null;let m='';try{m=(await r.json()).error}catch(e){}log('تعذّرت مزامنة الكود مع الخادم: '+(m||('HTTP '+r.status))+' — النسخة المحلية في المتصفح سليمة.','e')}}).catch(()=>{lastPush=null})}catch(e){}},code.value.length>1000000?12000:3000)}
+function save(){codeT=Date.now();lsSet('code',code.value);lsSet('code_t',String(codeT));lsSet('code_big',code.value.length>150000?'1':'0');idbSaveSoon();pushState();$('saved').textContent='saved';setTimeout(()=>$('saved').textContent='',1200)}
 let st;code.addEventListener('input',()=>{clearTimeout(st);st=setTimeout(save,700)});
-const updPos=()=>$('pos').textContent='Ln '+code.value.slice(0,code.selectionStart).split('\n').length;
+let upT;const updPos=()=>{const v=code.value,p=code.selectionStart;if(v.length<200000){$('pos').textContent='Ln '+v.slice(0,p).split('\n').length;return}clearTimeout(upT);upT=setTimeout(()=>{let n=1,i=-1;while((i=v.indexOf('\n',i+1))!==-1&&i<p)n++;$('pos').textContent='Ln '+n.toLocaleString('en')},120)};
 code.addEventListener('keyup',updPos);code.addEventListener('click',updPos);
 code.addEventListener('keydown',e=>{
  if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();save()}
  else if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();$('renderBtn').click()}
  else if(e.key==='Tab'){e.preventDefault();code.setRangeText('  ',code.selectionStart,code.selectionEnd,'end')}});
 async function loadTpl(n){try{const t=await (await api('/api/template/'+n)).text();if(!t.trim()||/^\s*<(!doctype|html)/i.test(t))throw new Error('قالب غير صالح');code.value=t;save();log('تم تحميل القالب: '+n,'h')}catch(e){log('فشل تحميل القالب: '+e.message,'e')}}
+/* ===== رفع ملف الكود (حتى 8MB) + سحب وإفلات ===== */
+const CODE_MAX=8*1024*1024;
+function decodeCode(buf){const u=new Uint8Array(buf);let t;
+ if(u[0]===0xFF&&u[1]===0xFE)t=new TextDecoder('utf-16le').decode(u);else if(u[0]===0xFE&&u[1]===0xFF)t=new TextDecoder('utf-16be').decode(u);
+ else{const n=Math.min(u.length,8192);for(let i=0;i<n;i++)if(u[i]===0)throw new Error('الملف ثنائي وليس نصاً');
+  try{t=new TextDecoder('utf-8',{fatal:true}).decode(u)}catch(e){try{t=new TextDecoder('windows-1256').decode(u)}catch(e2){t=new TextDecoder('utf-8').decode(u)}}}
+ return t.replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n')}
+async function loadCodeFile(f){if(!f)return;
+ if(!f.size)return log('الملف فارغ','e');
+ if(f.size>CODE_MAX)return log('الملف كبير جداً ('+(f.size/1048576).toFixed(1)+'MB) — الحد '+(CODE_MAX/1048576)+'MB','e');
+ if(/\.(zip|rar|7z|gz|png|jpe?g|gif|webp|mp4|mov|mp3|wav|pdf)$/i.test(f.name))return log('هذا ليس ملف كود: '+f.name,'e');
+ if(code.value.trim()&&!confirm('استبدال الكود الحالي بمحتوى «'+f.name+'»؟'))return;
+ $('saved').textContent='جارٍ القراءة...';
+ try{const t=decodeCode(await f.arrayBuffer());if(!t.trim())throw new Error('الملف لا يحتوي نصاً');
+  code.value=t;code.scrollTop=0;try{code.setSelectionRange(0,0)}catch(e){}
+  save();updPos();
+  const kb=t.length/1024;log('تم رفع «'+f.name+'» — '+t.split('\n').length.toLocaleString('en')+' سطر · '+(kb<1024?kb.toFixed(0)+'KB':(kb/1024).toFixed(2)+'MB'),'h');
+  if(t.length>1500000)log('ملف كبير: التمرير والتعديل داخل المحرر أبطأ قليلاً، أما الرندر فلا يتأثر.','h')}
+ catch(e){$('saved').textContent='';log('فشل رفع الملف: '+e.message,'e')}}
+async function loadFonts(auto){const all=[code.value];try{if(window.SAE&&SAE.codes)Object.values(SAE.codes).forEach(x=>all.push(x||''))}catch(e){}
+ const b=$('fontBtn');b.style.opacity='.6';
+ try{const R=await fetch('/api/fonts/fetch',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({code:all.join('\n')})});const j=await R.json();if(!R.ok)throw new Error(j.error||R.status);
+  if(!j.fonts.length)return log(j.msg,'h');
+  j.fonts.forEach(f=>log((f.status==='ok'||f.status==='cached'?'✓ ':'✗ ')+f.family+' — '+f.msg+(f.files?' ('+f.files+' ملف)':''),f.status==='ok'||f.status==='cached'?'h':'e'));
+  log(j.msg+' — تُستخدم تلقائياً عند الرندر.','h')}
+ catch(e){log('فشل تحميل الخطوط: '+e.message,'e')}finally{b.style.opacity=''}}
+$('fontBtn').onclick=()=>loadFonts();
+$('upBtn').onclick=()=>{$('codeFile').value='';$('codeFile').click()};
+$('upBtn').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('upBtn').click()}};
+$('codeFile').onchange=e=>loadCodeFile(e.target.files[0]);
+['dragenter','dragover'].forEach(ev=>code.addEventListener(ev,e=>{if(e.dataTransfer&&[...(e.dataTransfer.types||[])].includes('Files')){e.preventDefault();code.classList.add('drag')}}));
+code.addEventListener('dragleave',()=>code.classList.remove('drag'));
+code.addEventListener('drop',e=>{code.classList.remove('drag');const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f){e.preventDefault();e.stopPropagation();loadCodeFile(f)}});
 document.querySelectorAll('.tpl[data-t]').forEach(t=>t.onclick=()=>{if(code.value.trim()&&!confirm('استبدال الكود الحالي؟'))return;loadTpl(t.dataset.t)});
 $('checkBtn').onclick=async()=>{if(!code.value.trim())return log('الكود فارغ','e');status('فحص',1);
  try{const r=await (await postJ('/api/check',{code:code.value})).json();
   if(r.notes&&r.notes.length){code.value=r.code;save();r.notes.forEach(n=>log('إصلاح: '+n,'h'))}
   if(r.ok)log('الكود سليم ✓','s');else log(r.error||'الكود يحتوي على أخطاء','e')}catch(e){log('فشل الفحص: '+e.message,'e')}status('جاهز')};
 (async function initCode(){let sv=lsGet('code');
- if(!(sv&&sv.trim()&&/export/.test(sv))){try{const st=await (await fetch('/api/state')).json();if(st.code&&/export/.test(st.code)){sv=st.code;if(st.cfg&&Object.keys(st.cfg).length){lsSet('sa_cfg',JSON.stringify(st.cfg));loadCfg();syncTime()}}}catch(e){}}
- if(sv&&sv.trim()&&!/^\s*<(!doctype|html)/i.test(sv)&&/export/.test(sv))code.value=sv;else loadTpl('showcase')})();
+ if(!(sv&&sv.trim())||lsGet('code_big')==='1'){const lt=Number(lsGet('code_t')||0);const b=await idb.get('code');if(b&&b.v&&b.v.trim()&&(!(sv&&sv.trim())||b.t>lt||b.v.length>sv.length&&b.t>=lt)){sv=b.v;lsSet('code_t',String(b.t||0));if(sv.length>1500000)log('تم استرجاع الكود الكبير ('+sv.length.toLocaleString('en')+' حرف) من تخزين المتصفح.','h')}}
+ if(!(sv&&sv.trim()&&/export/.test(sv))){try{const st=await (await fetch('/api/state')).json();if(st.big_lost)log('الكود الكبير غير موجود على الخادم (أُعيد تشغيله؟) — ارفع الملف من جديد.','e');if(st.code&&/export/.test(st.code)){sv=st.code;if(st.cfg&&Object.keys(st.cfg).length){lsSet('sa_cfg',JSON.stringify(st.cfg));loadCfg();syncTime()}}}catch(e){}}
+ if(sv&&sv.trim()&&!/^\s*<(!doctype|html)/i.test(sv)&&/export/.test(sv)){if(window.SAE&&SAE.tab==='hyperframes'){SAE.codes.remotion=sv}else{code.value=sv;if(window.SAE)SAE.codes.remotion=sv}}else loadTpl('showcase')})();
 async function refreshLib(){let L=[];try{L=(await (await api('/api/media')).json()).items}catch(e){log('تعذّر جلب المكتبة: '+e.message,'e')}
  $('lib').innerHTML=L.map(m=>{const k=S.sel.findIndex(x=>x.file===m.file);return `<div class="mi ${k>=0?'on':''}"><span>${m.type==='video'?'🎬':'🎵'}</span><span class="nm" title="${esc(m.original)}">${esc(m.original)} · ${m.duration.toFixed(1)}ث</span><button type="button" data-u="${esc(m.file)}">${k>=0?'✓ '+(k+1)+' · إلغاء':'＋ استخدام'}</button><button type="button" class="del" data-d="${esc(m.file)}">حذف</button></div>`}).join('')||'<div class="hint">لا توجد ملفات</div>';
  S.sel=S.sel.map(x=>L.find(y=>y.file===x.file)||x);
@@ -579,10 +621,11 @@ function applyMe(){const m=ME;if(!m)return;const ac=$('acct');ac.style.display='
  $('musicOpts').style.display=$('musicTg').classList.contains('on')?'block':'none'}
 api('/api/me').then(r=>r.json()).then(m=>{ME=m;applyMe();if(m.status==='active'&&m.days_left!=null&&m.days_left<=3&&m.role!=='admin')log(`⏳ ينتهي اشتراكك خلال ${m.days_left} يوم — تواصل مع المدير للتجديد`,'h')}).catch(()=>{});
 
-async function loadKeys(){try{const r=await (await api('/api/mykeys')).json();[['kgm','gemini_key','kgm_st'],['kf','freesound_key','kf_st'],['kg','groq_key','kg_st'],['ko','openai_key','ko_st']].forEach(([i,k,st])=>{$(i).value='';$(st).innerHTML=r.keys[k].set?'<span style="color:var(--ok)">مفتاحك محفوظ ••••'+esc(r.keys[k].tail)+'</span>':(r.platform[k.replace('_key','')]?'<span style="color:var(--t3)">يُستخدم مفتاح الموقع</span>':'<span style="color:var(--warn)">غير مضبوط</span>');$(i).placeholder=r.keys[k].set?'اتركه فارغاً للإبقاء · اكتب - للحذف':'الصق المفتاح'});const pl=r.plain||{};$('kob').value=pl.openai_base||'';$('kom').value=pl.openai_model||''}catch(e){}}
+async function loadKeys(){try{const r=await (await api('/api/mykeys')).json();[['kgm','gemini_key','kgm_st'],['kf','freesound_key','kf_st'],['kg','groq_key','kg_st'],['ko','openai_key','ko_st']].forEach(([i,k,st])=>{$(i).value='';$(st).innerHTML=r.keys[k].set?'<span style="color:var(--ok)">مفتاحك محفوظ ••••'+esc(r.keys[k].tail)+'</span>':(r.platform[k.replace('_key','')]?'<span style="color:var(--t3)">يُستخدم مفتاح الموقع</span>':'<span style="color:var(--warn)">غير مضبوط</span>');$(i).placeholder=r.keys[k].set?'اتركه فارغاً للإبقاء · اكتب - للحذف':'الصق المفتاح'});const gl=r.gemini||[];$('kgm_list').innerHTML=gl.map(x=>'<span class="gk"><b class="'+x.state+'">●</b> ••••'+esc(x.tail)+' <i>'+({ready:'جاهز',cooldown:'استراحة '+Math.ceil(x.wait/60)+'د',invalid:'مرفوض'}[x.state]||'')+(x.why&&x.state!=='ready'?' · '+esc(x.why):'')+'</i><button type="button" data-rm="'+esc(x.id)+'" aria-label="حذف">×</button></span>').join('');if(gl.length){$('kgm_st').innerHTML='<span style="color:var(--ok)">'+gl.length+' مفتاح محفوظ</span>'}$('kgm').placeholder=gl.length?'أضف مفاتيح جديدة (كل مفتاح في سطر) · - لحذف الكل':'الصق مفتاحاً أو أكثر — كل مفتاح في سطر';const pl=r.plain||{};$('kob').value=pl.openai_base||'';$('kom').value=pl.openai_model||''}catch(e){}}
 $('keysBtn').onclick=()=>{$('menu').classList.remove('on');$('kmsg').textContent='';$('keysMdl').classList.add('on');loadKeys()};
+$('kgm_list').onclick=async e=>{const id=e.target.dataset&&e.target.dataset.rm;if(!id||!confirm('حذف هذا المفتاح؟'))return;try{const R=await fetch('/api/mykeys',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({gemini_remove:[id]})});if(!R.ok)throw 0;loadKeys()}catch(x){$('kmsg').textContent='فشل الحذف'}};
 $('kClose').onclick=()=>$('keysMdl').classList.remove('on');$('keysMdl').onclick=e=>{if(e.target===$('keysMdl'))$('keysMdl').classList.remove('on')};
-$('kSave').onclick=async()=>{const b={};[['kgm','gemini_key'],['kf','freesound_key'],['kg','groq_key'],['ko','openai_key']].forEach(([i,k])=>{const v=$(i).value.trim();if(v)b[k]=v==='-'?'':v});const any=Object.keys(b).length;[['kob','openai_base'],['kom','openai_model']].forEach(([i,k])=>{b[k]=$(i).value.trim()});if(!any&&!b.openai_base&&!b.openai_model){$('kmsg').textContent='لم تُدخل شيئاً';return}
+$('kSave').onclick=async()=>{const b={};const gv=$('kgm').value.trim();if(gv){if(gv==='-')b.gemini_key='';else b.gemini_add=gv}[['kf','freesound_key'],['kg','groq_key'],['ko','openai_key']].forEach(([i,k])=>{const v=$(i).value.trim();if(v)b[k]=v==='-'?'':v});const any=Object.keys(b).length;[['kob','openai_base'],['kom','openai_model']].forEach(([i,k])=>{b[k]=$(i).value.trim()});if(!any&&!b.openai_base&&!b.openai_model){$('kmsg').textContent='لم تُدخل شيئاً';return}
  $('kmsg').textContent='جارٍ الحفظ...';try{const R=await fetch('/api/mykeys',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await R.json();if(!R.ok){$('kmsg').textContent=(j.error||j.msg||'✗ فشل الحفظ');return}$('kmsg').innerHTML='تم الحفظ ✓ — اضغط «اختبار المحفوظ» للتأكد أن المفاتيح تعمل';loadKeys()}catch(e){$('kmsg').textContent='فشل الحفظ'}};
 $('kTest').onclick=async()=>{$('kmsg').textContent='جارٍ الاختبار...';let out=[];for(const p of ['gemini','freesound','groq','openai']){try{const r=await (await fetch('/api/mykeys/test/'+p,{method:'POST'})).json();if(!r.ok&&/غير مضبوط/.test(r.msg||''))continue;out.push((r.ok?'✓ ':'✗ '+p+': ')+(r.msg||''))}catch(e){out.push('✗ '+p)}}$('kmsg').innerHTML=out.length?out.map(esc).join('<br>'):'لا توجد مفاتيح محفوظة للاختبار'};
 $('menuBtn').onclick=e=>{e.stopPropagation();$('menu').classList.toggle('on')};document.addEventListener('click',e=>{if(!e.target.closest('.menuwrap'))$('menu').classList.remove('on')});
@@ -1197,6 +1240,7 @@ import os, re, json, uuid, threading, subprocess, shutil, time, glob, signal, te
 from flask import Flask, request, jsonify, send_file, send_from_directory, abort, g
 import requests
 import sa_audio, sa_tts, sa_engines
+import sa_fonts
 PLATFORM = None
 
 W = os.path.abspath(os.path.dirname(__file__))
@@ -1237,7 +1281,11 @@ def num(v, d=0.0):
     except Exception:
         return d
 
-def run(cmd, cwd=None, timeout=900):
+MAX_SEC = int(os.environ.get("SA_MAX_SEC", "7200"))        # أقصى مدة فيديو (ثوانٍ) — كانت 900
+RUN_TIMEOUT = int(os.environ.get("SA_RUN_TIMEOUT", "7200"))  # مهلة أوامر ffmpeg الطويلة — كانت 900
+
+
+def run(cmd, cwd=None, timeout=RUN_TIMEOUT):
     try:
         r = subprocess.run(cmd, cwd=cwd, capture_output=True, text=True, timeout=timeout)
         return r.returncode, (r.stdout or "") + (r.stderr or "")
@@ -2022,7 +2070,7 @@ def render_task(jid, d):
             except Exception: pass
             _need = narr["end"] + 0.8
             if _need > duration + 0.01:
-                _cap = float(d.get("_maxsec") or 900)
+                _cap = float(d.get("_maxsec") or MAX_SEC)
                 _newd = min(_need, _cap)
                 frames = int(-(-(_newd * fps) // 1)); duration = frames / fps
                 cfg["frames"] = frames
@@ -2123,7 +2171,7 @@ def render():
         w = max(64, min(4096, int(num(c.get("width"), 1080)))) // 2 * 2
         h = max(64, min(4096, int(num(c.get("height"), 1920)))) // 2 * 2
         fps = max(1, min(120, int(num(c.get("fps"), 30))))
-        frames = max(1, min(fps * 900, int(num(c.get("frames"), 300))))
+        frames = max(1, min(fps * MAX_SEC, int(num(c.get("frames"), 300))))
         crf = max(10, min(35, int(num(c.get("crf"), 18))))
         preset = c.get("preset") if c.get("preset") in ("ultrafast", "veryfast", "fast", "medium", "slow") else "medium"
     except Exception: return "إعدادات غير صالحة", 400
@@ -2160,12 +2208,17 @@ def render():
         _e = PLATFORM.media_access(os.path.basename(_m.get("file", "")))
         if _e: return _e, 400
     cleanup()
+    _pubdir = f"{W}/public"
+    try: sa_fonts.prepare((fixed or "") + "\n" + str(d.get("hf_html") or ""), _pubdir)   # يحمّل الخطوط المذكورة في الكود (Google Fonts) إن لم تكن محمّلة
+    except Exception: pass
+    if d.get("hf_html"): d["hf_html"] = sa_fonts.inject_html(d["hf_html"], _pubdir)
+    _inj = sa_fonts.inject_remotion(fixed, _pubdir) if engine != "hyperframes" else fixed
     with LOCK:
         _busy = PLATFORM.busy_reason(d)
         if _busy: return _busy, 409
         if engine != "hyperframes":
             imp = ("import " + name + " from './Composition';") if is_def else ("import { " + name + " } from './Composition';")
-            open(f"{W}/src/Composition.tsx", "w", encoding="utf-8").write(fixed)
+            open(f"{W}/src/Composition.tsx", "w", encoding="utf-8").write(_inj)
             root = ("import React from 'react';\nimport { Composition } from 'remotion';\n" + imp + "\n"
                     "export const RemotionRoot: React.FC = () => (\n"
                     "  <Composition id=\"MainVideo\" component={" + name + " as any} durationInFrames={" + str(frames) + "} fps={" + str(fps) +
@@ -2173,7 +2226,7 @@ def render():
             open(f"{W}/src/Root.tsx", "w", encoding="utf-8").write(root)
             open(f"{W}/src/index.ts", "w").write("import { registerRoot } from 'remotion';\nimport { RemotionRoot } from './Root';\nregisterRoot(RemotionRoot);\n")
         d["config"] = {"width": w, "height": h, "fps": fps, "frames": frames, "crf": crf, "preset": preset}; d["mode"] = mode; d["comp"] = {"name": name or "", "default": bool(is_def)}
-        d["code"] = fixed; d["notes"] = notes; d["fixed_code"] = fixed if fixed != code.replace("\r\n", "\n") else None
+        d["code"] = _inj; d["notes"] = notes; d["fixed_code"] = fixed if fixed != code.replace("\r\n", "\n") else None
         if engine != "remotion":
             d["code"] = _nar_code; d["fixed_code"] = None
         jid = job(kind="render", mode=mode, stage="بدء", details="")
@@ -2231,6 +2284,7 @@ def _janitor():
 import sa_platform
 PLATFORM = sa_platform.install(sys.modules[__name__])
 sa_engines.register(app, sys.modules[__name__])
+sa_fonts.register(app, sys.modules[__name__], PLATFORM)
 threading.Thread(target=_janitor, daemon=True).start()
 
 if __name__ == "__main__":
@@ -2265,7 +2319,7 @@ def tidy_workspace():
         for n in os.listdir(f"{W}/src"):
             if n not in keep_src: rm(f"{W}/src/{n}")
         for n in os.listdir(f"{W}/public"):
-            if n in ("icon.svg", "audio") or re.fullmatch(r"m_[a-z0-9_]+\.(mp4|m4a)", n): continue
+            if n in ("icon.svg", "audio", "gfonts") or re.fullmatch(r"m_[a-z0-9_]+\.(mp4|m4a)", n): continue
             rm(f"{W}/public/{n}")
     rm(f"{W}/__pycache__")
     for f in glob.glob(f"{W}/out/*"): rm(f)

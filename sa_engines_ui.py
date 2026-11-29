@@ -72,7 +72,7 @@ window.SAE=SAE;
   hyperframes:'HyperFrames: تركيبة HTML حتمية (data-start / data-duration أو window.drawFrame(t)) — رندر خفيف بلا حزم ثقيلة.',
   merge:'الدمج: اكتب/ولّد كوداً للمحركين (تبويبان فوق المحرر). «أدوار» = Remotion يتولى المشاهد الحركية (مقدمة · سؤال · رقم · خلاصة) وHyperFrames يتولى المشاهد التركيبية (مقارنة · دورة · خطوات · نقاط) ويُربطان بانتقالات. «تتابع» = مقاطع زمنية تحددها. «طبقات» = شفافية فوق بعض.'};
  const origSave=window.save;
- function persist(){try{lsSet('sa_codes',JSON.stringify(SAE.codes));lsSet('sa_eng',SAE.eng);lsSet('sa_merge2',JSON.stringify(mergeCfg(true)));lsSet('sa_script',$('sScript').value);lsSet('sa_series',$('sSeries').value)}catch(e){}}
+ function persist(){try{const hf=SAE.codes.hyperframes||'';const T=Date.now();lsSet('sa_codes',JSON.stringify({remotion:(SAE.codes.remotion||'').length>150000?'':SAE.codes.remotion,hyperframes:hf}));lsSet('sa_codes_t',String(T));if(hf.length>150000||lsGet('sa_hf_big')==='1'){lsSet('sa_hf_big',hf.length>150000?'1':'0');clearTimeout(window.__hfT);window.__hfT=setTimeout(()=>idb.set('hf',{v:SAE.codes.hyperframes||'',t:T}),800)}lsSet('sa_eng',SAE.eng);lsSet('sa_merge2',JSON.stringify(mergeCfg(true)));lsSet('sa_script',$('sScript').value);lsSet('sa_series',$('sSeries').value)}catch(e){}}
  function sync(){SAE.codes[SAE.tab]=code.value}
  window.save=function(){sync();if(SAE.tab==='remotion'){origSave()}else{$('saved').textContent='saved';setTimeout(()=>$('saved').textContent='',1200)}persist()};
  function parseCuts(){const out=[];($('mgCuts').value||'').split(/\n+/).forEach(l=>{const m=l.trim().match(/^([\d.]+)\s*[-–—~]\s*([\d.]+)\s*(remotion|hyperframes|hf|rem|r|h)?/i);if(!m)return;
@@ -169,6 +169,7 @@ window.SAE=SAE;
  // تهيئة
  (function init(){let c={};try{c=JSON.parse(lsGet('sa_codes')||'{}')}catch(e){}
   SAE.codes.remotion=code.value;SAE.codes.hyperframes=c.hyperframes||'';
+  if(lsGet('sa_hf_big')==='1')idb.get('hf').then(b=>{if(b&&b.v&&(!SAE.codes.hyperframes||b.t>Number(lsGet('sa_codes_t')||0))){SAE.codes.hyperframes=b.v;if(SAE.tab==='hyperframes'){code.value=b.v}}});
   try{const m=JSON.parse(lsGet('sa_merge2')||'{}');if(m.mode)$('mgMode').value=m.mode;if(m.top)$('mgTop').value=m.top;if(m.default)$('mgDef').value=m.default;if(m.opacity)$('mgOp').value=Math.round(m.opacity*100);$('mgCuts').value=m.cutsText||''}catch(e){}
   $('sTheme').value=lsGet('sa_theme')||'sci';$('sTheme').onchange=()=>lsSet('sa_theme',$('sTheme').value);
   $('sScript').value=lsGet('sa_script')||'';$('sSeries').value=lsGet('sa_series')||'';paintMerge();

@@ -405,7 +405,7 @@ class Platform:
         if not u:
             return "يجب تسجيل الدخول", 401
         feats, q = self.features(u), self.quotas(u)
-        d["_maxsec"] = 900 if u.get("role") == "admin" else int(q.get("max_duration", 60))
+        d["_maxsec"] = int(os.environ.get("SA_MAX_SEC", "7200")) if u.get("role") == "admin" else int(q.get("max_duration", 60))
         if u.get("role") == "admin":
             return None
         if "tts" not in feats:
@@ -670,6 +670,55 @@ HEAVY = {"/api/render", "/api/tts", "/api/transcribe", "/api/cut_silence"}
 OPEN_PATHS = {"/api/health", "/icon.svg", "/login", "/api/login", "/favicon.ico"}
 
 
+SYNC_DB_MAX = 1_000_000      # أكبر كود يُخزَّن داخل قاعدة البيانات (الأكبر يُحفظ كملف على القرص حتى لا تتضخم حزمة النسخ الاحتياطي 19MB)
+CODE_MAX_CHARS = 8_000_000   # حد الكود المحفوظ في الحساب (كان 400 ألف حرف، فكانت الملفات الكبيرة تُقصّ)
+GEMINI_MAX_KEYS = 20
+GEM_KEY_RX = r"[A-Za-z0-9_\-\.]{8,200}"
+
+
+def _gem_split(raw):
+    out = []
+    for k in re.split(r"[\s,;]+", str(raw or "")):
+        k = k.strip()
+        if k and k not in out:
+            out.append(k)
+    return out[:GEMINI_MAX_KEYS + 5]
+
+
+def _gem_fp(k):
+    return hashlib.sha256(k.encode("utf-8")).hexdigest()[:10]
+
+
+def _gem_edit(cur_str, replace=None, add=None, remove=None, strict=True):
+    """يحرّر قائمة مفاتيح Gemini (نص: مفتاح في كل سطر). يرجع (النص الجديد, رسالة خطأ)."""
+    keys = _gem_split(cur_str)
+    if isinstance(replace, str):
+        r = replace.strip()
+        keys = [] if r in ("", "-") else _gem_split(r)
+    if isinstance(add, str) and add.strip():
+        for k in _gem_split(add):
+            if k not in keys:
+                keys.append(k)
+    if isinstance(remove, list):
+        rm = {str(x) for x in remove}
+        keys = [k for k in keys if _gem_fp(k) not in rm and k not in rm]
+    if strict:
+        if any(not re.fullmatch(GEM_KEY_RX, k) for k in keys):
+            return None, "صيغة أحد مفاتيح Gemini غير صحيحة (أحرف وأرقام وشرطات فقط) — ضع كل مفتاح في سطر."
+    if len(keys) > GEMINI_MAX_KEYS:
+        return None, f"الحد الأقصى {GEMINI_MAX_KEYS} مفتاح Gemini."
+    return "\n".join(keys), None
+
+
+def _gem_status_safe(cur, site):
+    try:
+        import sa_tts
+        model = (cur or {}).get("gemini_model") or (site or {}).get("gemini_model") or ""
+        return sa_tts.gemini_status_for(sa_tts.gemini_split((cur or {}).get("gemini_key", "")), model)
+    except Exception:
+        return []
+
+
 def jerr(msg, code=400):
     return jsonify({"error": msg}), code
 
@@ -830,9 +879,19 @@ def register(app):
         check = None
         if request.method == "PUT":
             d = request.get_json(silent=True) or {}
-            if any(isinstance(d.get(k), str) and d[k].strip() for k in USER_KEY_UI) and P.rate(f"keyput:{uid}", 20, 60):
+            if (any(isinstance(d.get(k), str) and d[k].strip() for k in USER_KEY_UI) or (isinstance(d.get("gemini_add"), str) and d["gemini_add"].strip())) and P.rate(f"keyput:{uid}", 20, 60):
                 return jerr("تمهّل قليلاً", 429)
+            if isinstance(d.get("gemini_key"), str) or isinstance(d.get("gemini_add"), str) or isinstance(d.get("gemini_remove"), list):
+                gk, gerr = _gem_edit(cur.get("gemini_key", ""), replace=d.get("gemini_key"), add=d.get("gemini_add"), remove=d.get("gemini_remove"))
+                if gerr:
+                    return jerr(gerr, 400)
+                if gk:
+                    cur["gemini_key"] = gk
+                else:
+                    cur.pop("gemini_key", None)
             for k in USER_KEY_UI:
+                if k == "gemini_key":
+                    continue  # يُعالج أعلاه (قائمة مفاتيح)
                 if k in d and isinstance(d[k], str):
                     v = d[k].strip()
                     if not v:
@@ -857,6 +916,7 @@ def register(app):
         return jsonify({"check": check if request.method == "PUT" else None,
                         "keys": {k: {"set": bool(cur.get(k)), "tail": (cur.get(k) or "")[-4:]} for k in USER_KEY_UI},
                         "plain": {k: cur.get(k, "") for k in USER_PLAIN},
+                        "gemini": _gem_status_safe(cur, site),
                         "platform": {k.replace("_key", ""): bool(site.get(k)) for k in USER_KEY_UI}})
 
     @app.route("/api/mykeys/test/<prov>", methods=["POST"])
@@ -893,13 +953,38 @@ def register(app):
     @app.route("/api/state", methods=["GET", "PUT"])
     def api_state():
         uid = P.uid()
+        bigf = os.path.join(P.h.W, "uploads", "codestate", hashlib.sha256(str(uid).encode()).hexdigest()[:24] + ".txt")
         if request.method == "GET":
-            return jsonify(P.db.get("state", uid, {}) or {})
+            st = dict(P.db.get("state", uid, {}) or {})
+            if st.get("big"):   # كود كبير (صور base64 مثلاً): محفوظ كملف على القرص لا داخل قاعدة البيانات المتزامنة
+                try:
+                    txt = open(bigf, encoding="utf-8").read()
+                    st["code"] = txt if len(txt) == int(st.get("big") or 0) else ""
+                except Exception:
+                    st["code"] = ""
+                if not st["code"]:
+                    st["big_lost"] = True
+            return jsonify(st)
         d = request.get_json(silent=True) or {}
-        code = str(d.get("code", ""))[:400000]
+        code = str(d.get("code", ""))
         cfg = d.get("cfg") if isinstance(d.get("cfg"), dict) else {}
-        P.db.put("state", uid, {"code": code, "cfg": cfg, "t": time.time()})
-        return jsonify({"ok": True})
+        if len(code) > CODE_MAX_CHARS:   # لا قصّ صامت أبداً: نرفض بوضوح
+            return jsonify({"ok": False, "error": f"الكود ({len(code):,} حرف) أكبر من الحد المسموح ({CODE_MAX_CHARS:,}). احفظه ملفاً على جهازك."}), 413
+        rec = {"cfg": cfg, "t": time.time()}
+        if len(code) > SYNC_DB_MAX:
+            try:
+                os.makedirs(os.path.dirname(bigf), exist_ok=True)
+                with open(bigf + ".tmp", "w", encoding="utf-8") as fh: fh.write(code)
+                os.replace(bigf + ".tmp", bigf)
+                rec["code"] = ""; rec["big"] = len(code)
+            except OSError as e:
+                return jsonify({"ok": False, "error": "تعذّر حفظ الكود الكبير على الخادم: " + str(e)[:80]}), 507
+        else:
+            rec["code"] = code
+            try: os.remove(bigf)
+            except OSError: pass
+        P.db.put("state", uid, rec)
+        return jsonify({"ok": True, "big": bool(rec.get("big"))})
 
     # ---- media (replaces the studio's global library)
     @app.route("/api/media")
@@ -979,6 +1064,8 @@ def register_admin(app):
         for k in SECRET_KEYS:
             v = s.get(k, "")
             out[k] = {"set": bool(v), "tail": v[-4:] if v else ""}
+        out["gemini_key"]["list"] = _gem_status_safe(s, s)
+        out["gemini_key"]["count"] = len(out["gemini_key"]["list"])
         return out
 
     @app.route("/api/admin/overview")
@@ -1210,9 +1297,18 @@ def register_admin(app):
         for k in PLAIN_KEYS:
             if k in d: cur[k] = str(d[k]).strip()[:200]
         changed = []
+        if isinstance(d.get("gemini_add"), str) or isinstance(d.get("gemini_remove"), list):
+            gk, gerr = _gem_edit(cur.get("gemini_key", ""), add=d.get("gemini_add"), remove=d.get("gemini_remove"))
+            if gerr:
+                return jerr(gerr, 400)
+            if gk:
+                cur["gemini_key"] = gk
+            else:
+                cur.pop("gemini_key", None)
+            changed.append("gemini_key")
         for k in SECRET_KEYS:
             if k in d and isinstance(d[k], str) and d[k].strip() and not d[k].startswith("•"):
-                cur[k] = d[k].strip(); changed.append(k)
+                cur[k] = ("\n".join(_gem_split(d[k])[:GEMINI_MAX_KEYS]) if k == "gemini_key" else d[k].strip()); changed.append(k)
             elif d.get(k) == "":
                 cur.pop(k, None); changed.append(k + "(removed)")
         db.put("settings", "main", cur)
