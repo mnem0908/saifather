@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://exploring-source-computer-priorities.trycloudflare.com
+الرابط الحالي المباشر: https://logistics-huntington-zope-plymouth.trycloudflare.com
 
-آخر تحديث: 2026-11-29 22:06 UTC — تشغيل رقم 46315736793
+آخر تحديث: 2026-11-30 03:26 UTC — تشغيل رقم 46346967573
