@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://occurred-sunset-collector-soap.trycloudflare.com
+الرابط الحالي المباشر: https://solar-talented-actually-are.trycloudflare.com
 
-آخر تحديث: 2026-12-01 11:29 UTC — تشغيل رقم 46636751977
+آخر تحديث: 2026-12-01 16:50 UTC — تشغيل رقم 46695692190
