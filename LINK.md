@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://outreach-writings-experience-leasing.trycloudflare.com
+الرابط الحالي المباشر: https://bowling-bra-dive-bachelor.trycloudflare.com
 
-آخر تحديث: 2026-11-30 19:28 UTC — تشغيل رقم 46495270203
+آخر تحديث: 2026-12-01 00:48 UTC — تشغيل رقم 46548059095
