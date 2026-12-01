@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://obtain-myth-procedure-dont.trycloudflare.com
+الرابط الحالي المباشر: https://occurred-sunset-collector-soap.trycloudflare.com
 
-آخر تحديث: 2026-12-01 06:09 UTC — تشغيل رقم 46588087208
+آخر تحديث: 2026-12-01 11:29 UTC — تشغيل رقم 46636751977
