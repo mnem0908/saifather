@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://fragrances-powder-liquid-syntax.trycloudflare.com
+الرابط الحالي المباشر: https://heaven-cardiff-chapel-sought.trycloudflare.com
 
-آخر تحديث: 2026-12-02 03:31 UTC — تشغيل رقم 46802950056
+آخر تحديث: 2026-12-02 08:51 UTC — تشغيل رقم 46845018985
