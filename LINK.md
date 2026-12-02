@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://presented-demonstrated-demand-creek.trycloudflare.com
+الرابط الحالي المباشر: https://excel-exchange-wall-vacations.trycloudflare.com
 
-آخر تحديث: 2026-12-02 14:21 UTC — تشغيل رقم 46899569925
+آخر تحديث: 2026-12-02 19:33 UTC — تشغيل رقم 46952812751
