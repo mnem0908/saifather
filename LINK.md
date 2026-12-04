@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://birth-suitable-configured-hottest.trycloudflare.com
+الرابط الحالي المباشر: https://butler-goals-chassis-hash.trycloudflare.com
 
-آخر تحديث: 2026-12-04 03:36 UTC — تشغيل رقم 47260217761
+آخر تحديث: 2026-12-04 08:56 UTC — تشغيل رقم 47301727298
