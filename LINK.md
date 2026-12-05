@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://frost-bye-objective-downloadable.trycloudflare.com
+الرابط الحالي المباشر: https://acer-yield-frank-lakes.trycloudflare.com
 
-آخر تحديث: 2026-12-05 16:59 UTC — تشغيل رقم 47545064703
+آخر تحديث: 2026-12-05 22:20 UTC — تشغيل رقم 47576158900
