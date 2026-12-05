@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://refused-martin-english-removable.trycloudflare.com
+الرابط الحالي المباشر: https://tropical-road-five-favors.trycloudflare.com
 
-آخر تحديث: 2026-12-05 06:18 UTC — تشغيل رقم 47488122606
+آخر تحديث: 2026-12-05 11:38 UTC — تشغيل رقم 47515432249
