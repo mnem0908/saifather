@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://acer-yield-frank-lakes.trycloudflare.com
+الرابط الحالي المباشر: https://customized-chess-enable-clara.trycloudflare.com
 
-آخر تحديث: 2026-12-05 22:20 UTC — تشغيل رقم 47576158900
+آخر تحديث: 2026-12-06 03:40 UTC — تشغيل رقم 47604344599
