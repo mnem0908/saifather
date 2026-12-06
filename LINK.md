@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://usb-might-pike-brunswick.trycloudflare.com
+الرابط الحالي المباشر: https://troubleshooting-gmbh-nec-classifieds.trycloudflare.com
 
-آخر تحديث: 2026-12-06 09:00 UTC — تشغيل رقم 47630699971
+آخر تحديث: 2026-12-06 14:21 UTC — تشغيل رقم 47660208626
