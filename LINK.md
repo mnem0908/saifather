@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://spirituality-lauderdale-trigger-liable.trycloudflare.com
+الرابط الحالي المباشر: https://based-governor-trend-clips.trycloudflare.com
 
-آخر تحديث: 2026-12-07 17:04 UTC — تشغيل رقم 47873884809
+آخر تحديث: 2026-12-07 22:24 UTC — تشغيل رقم 47933476540
