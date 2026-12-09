@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://inquiry-quiz-passive-ent.trycloudflare.com
+الرابط الحالي المباشر: https://solar-equation-extension-second.trycloudflare.com
 
-آخر تحديث: 2026-12-08 19:46 UTC — تشغيل رقم 48145729458
+آخر تحديث: 2026-12-09 01:06 UTC — تشغيل رقم 48201824446
