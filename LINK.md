@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://ruled-submitting-peaceful-practice.trycloudflare.com
+الرابط الحالي المباشر: https://possibly-voluntary-korea-roots.trycloudflare.com
 
-آخر تحديث: 2026-12-09 22:29 UTC — تشغيل رقم 48420431651
+آخر تحديث: 2026-12-10 03:49 UTC — تشغيل رقم 48467109326
