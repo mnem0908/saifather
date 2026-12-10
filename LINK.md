@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://cherry-colin-increase-norm.trycloudflare.com
+الرابط الحالي المباشر: https://organic-taxes-orbit-promising.trycloudflare.com
 
-آخر تحديث: 2026-12-10 09:10 UTC — تشغيل رقم 48511453141
+آخر تحديث: 2026-12-10 14:30 UTC — تشغيل رقم 48568289812
