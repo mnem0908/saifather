@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://stages-constitute-evolution-nova.trycloudflare.com
+الرابط الحالي المباشر: https://switched-dialogue-somewhere-belong.trycloudflare.com
 
-آخر تحديث: 2026-12-11 06:31 UTC — تشغيل رقم 48728802967
+آخر تحديث: 2026-12-11 11:51 UTC — تشغيل رقم 48776828687
