@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://ext-sister-believes-operators.trycloudflare.com
+الرابط الحالي المباشر: https://preparation-arm-casting-nascar.trycloudflare.com
 
-آخر تحديث: 2026-12-11 17:13 UTC — تشغيل رقم 48833401347
+آخر تحديث: 2026-12-11 22:33 UTC — تشغيل رقم 48889796760
