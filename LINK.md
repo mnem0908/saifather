@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://frozen-san-paperback-permanent.trycloudflare.com
+الرابط الحالي المباشر: https://calgary-nam-poly-answers.trycloudflare.com
 
-آخر تحديث: 2026-12-12 14:34 UTC — تشغيل رقم 48986048308
+آخر تحديث: 2026-12-12 19:54 UTC — تشغيل رقم 49018855107
