@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://shadows-infectious-juan-seasons.trycloudflare.com
+الرابط الحالي المباشر: https://brass-employers-deadline-used.trycloudflare.com
 
-آخر تحديث: 2026-12-13 01:14 UTC — تشغيل رقم 49049930301
+آخر تحديث: 2026-12-13 06:35 UTC — تشغيل رقم 49077281111
