@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://legislation-regarding-apparatus-kyle.trycloudflare.com
+الرابط الحالي المباشر: https://gazette-lover-grows-navigate.trycloudflare.com
 
-آخر تحديث: 2026-12-13 11:55 UTC — تشغيل رقم 49106325598
+آخر تحديث: 2026-12-13 17:16 UTC — تشغيل رقم 49139155226
