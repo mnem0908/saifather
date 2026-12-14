@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://outdoors-metric-eva-generated.trycloudflare.com
+الرابط الحالي المباشر: https://medal-comedy-meaning-air.trycloudflare.com
 
-آخر تحديث: 2026-12-14 03:56 UTC — تشغيل رقم 49208675320
+آخر تحديث: 2026-12-14 09:17 UTC — تشغيل رقم 49252343170
