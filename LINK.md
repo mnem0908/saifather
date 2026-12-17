@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://verde-fireplace-discipline-online.trycloudflare.com
+الرابط الحالي المباشر: https://convinced-footage-therapeutic-region.trycloudflare.com
 
-آخر تحديث: 2026-12-17 01:23 UTC — تشغيل رقم 49949995604
+آخر تحديث: 2026-12-17 06:44 UTC — تشغيل رقم 49994322483
