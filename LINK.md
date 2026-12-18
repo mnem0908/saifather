@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://drilling-mayor-consideration-desired.trycloudflare.com
+الرابط الحالي المباشر: https://litigation-valley-boys-silicon.trycloudflare.com
 
-آخر تحديث: 2026-12-18 14:46 UTC — تشغيل رقم 50318759152
+آخر تحديث: 2026-12-18 20:07 UTC — تشغيل رقم 50378202890
