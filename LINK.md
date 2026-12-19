@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://cabin-pontiac-academy-abraham.trycloudflare.com
+الرابط الحالي المباشر: https://devon-linda-falling-pad.trycloudflare.com
 
-آخر تحديث: 2026-12-19 17:29 UTC — تشغيل رقم 50517356123
+آخر تحديث: 2026-12-19 22:49 UTC — تشغيل رقم 50549915132
