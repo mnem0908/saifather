@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://cheese-boulder-champions-alexander.trycloudflare.com
+الرابط الحالي المباشر: https://calibration-lift-convenience-store.trycloudflare.com
 
-آخر تحديث: 2026-12-19 06:48 UTC — تشغيل رقم 50456197999
+آخر تحديث: 2026-12-19 12:09 UTC — تشغيل رقم 50485399426
