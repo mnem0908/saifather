@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://devon-linda-falling-pad.trycloudflare.com
+الرابط الحالي المباشر: https://responsible-stations-husband-therapist.trycloudflare.com
 
-آخر تحديث: 2026-12-19 22:49 UTC — تشغيل رقم 50549915132
+آخر تحديث: 2026-12-20 04:10 UTC — تشغيل رقم 50579224408
