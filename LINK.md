@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://rocket-reynolds-eagle-chamber.trycloudflare.com
+الرابط الحالي المباشر: https://tim-observed-jews-deemed.trycloudflare.com
 
-آخر تحديث: 2026-12-22 04:14 UTC — تشغيل رقم 50970074517
+آخر تحديث: 2026-12-22 09:35 UTC — تشغيل رقم 51023429968
