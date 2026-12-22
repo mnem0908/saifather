@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://tim-observed-jews-deemed.trycloudflare.com
+الرابط الحالي المباشر: https://where-housewares-sam-architect.trycloudflare.com
 
-آخر تحديث: 2026-12-22 09:35 UTC — تشغيل رقم 51023429968
+آخر تحديث: 2026-12-22 14:55 UTC — تشغيل رقم 51088216645
