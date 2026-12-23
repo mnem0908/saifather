@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://lots-navigation-responses-civilian.trycloudflare.com
+الرابط الحالي المباشر: https://faqs-pediatric-pine-pipes.trycloudflare.com
 
-آخر تحديث: 2026-12-23 01:36 UTC — تشغيل رقم 51219816588
+آخر تحديث: 2026-12-23 06:57 UTC — تشغيل رقم 51270736944
