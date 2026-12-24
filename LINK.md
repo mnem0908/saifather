@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://international-moisture-acceptable-beans.trycloudflare.com
+الرابط الحالي المباشر: https://bit-regression-penn-clips.trycloudflare.com
 
-آخر تحديث: 2026-12-24 15:00 UTC — تشغيل رقم 51609876212
+آخر تحديث: 2026-12-24 20:20 UTC — تشغيل رقم 51660402257
