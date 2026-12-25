@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://bit-regression-penn-clips.trycloudflare.com
+الرابط الحالي المباشر: https://peripheral-makeup-nor-preferred.trycloudflare.com
 
-آخر تحديث: 2026-12-24 20:20 UTC — تشغيل رقم 51660402257
+آخر تحديث: 2026-12-25 01:41 UTC — تشغيل رقم 51703368369
