@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://grows-humidity-cleared-sec.trycloudflare.com
+الرابط الحالي المباشر: https://macintosh-drum-sent-mating.trycloudflare.com
 
-آخر تحديث: 2026-12-25 17:42 UTC — تشغيل رقم 51823538536
+آخر تحديث: 2026-12-25 23:03 UTC — تشغيل رقم 51861268572
