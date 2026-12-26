@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://indicated-triple-milwaukee-restore.trycloudflare.com
+الرابط الحالي المباشر: https://gilbert-lucy-appreciated-creates.trycloudflare.com
 
-آخر تحديث: 2026-12-26 15:04 UTC — تشغيل رقم 51965202145
+آخر تحديث: 2026-12-26 20:24 UTC — تشغيل رقم 52003660516
