@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://sodium-panels-jul-jungle.trycloudflare.com
+الرابط الحالي المباشر: https://chapel-causes-specialists-equity.trycloudflare.com
 
-آخر تحديث: 2026-12-27 01:45 UTC — تشغيل رقم 52039742416
+آخر تحديث: 2026-12-27 07:05 UTC — تشغيل رقم 52072607437
