@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://protecting-interaction-inspiration-device.trycloudflare.com
+الرابط الحالي المباشر: https://buffalo-connector-referral-installed.trycloudflare.com
 
-آخر تحديث: 2026-12-28 15:08 UTC — تشغيل رقم 52322161130
+آخر تحديث: 2026-12-28 20:28 UTC — تشغيل رقم 52379006938
