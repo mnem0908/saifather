@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://escape-logical-trail-voters.trycloudflare.com
+الرابط الحالي المباشر: https://symantec-stopped-next-fossil.trycloudflare.com
 
-آخر تحديث: 2026-12-28 04:27 UTC — تشغيل رقم 52224097898
+آخر تحديث: 2026-12-28 09:47 UTC — تشغيل رقم 52269187445
