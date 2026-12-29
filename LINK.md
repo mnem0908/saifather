@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://minerals-suggestions-shaped-ozone.trycloudflare.com
+الرابط الحالي المباشر: https://rights-obtained-thereafter-somebody.trycloudflare.com
 
-آخر تحديث: 2026-12-29 12:30 UTC — تشغيل رقم 52520677258
+آخر تحديث: 2026-12-29 17:50 UTC — تشغيل رقم 52578777475
