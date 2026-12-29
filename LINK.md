@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://buffalo-connector-referral-installed.trycloudflare.com
+الرابط الحالي المباشر: https://hear-flowers-orchestra-species.trycloudflare.com
 
-آخر تحديث: 2026-12-28 20:28 UTC — تشغيل رقم 52379006938
+آخر تحديث: 2026-12-29 01:49 UTC — تشغيل رقم 52427958489
