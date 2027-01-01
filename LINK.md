@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://dame-bulletin-courses-indexes.trycloudflare.com
+الرابط الحالي المباشر: https://achieve-surround-zoloft-seeker.trycloudflare.com
 
-آخر تحديث: 2027-01-01 04:35 UTC — تشغيل رقم 53089078810
+آخر تحديث: 2027-01-01 09:55 UTC — تشغيل رقم 53122089240
