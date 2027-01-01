@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://claire-eden-missions-carrier.trycloudflare.com
+الرابط الحالي المباشر: https://desktops-artist-hormone-trustee.trycloudflare.com
 
-آخر تحديث: 2027-01-01 15:16 UTC — تشغيل رقم 53157208413
+آخر تحديث: 2027-01-01 20:36 UTC — تشغيل رقم 53196000151
