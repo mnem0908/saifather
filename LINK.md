@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://stones-indicators-counseling-achieving.trycloudflare.com
+الرابط الحالي المباشر: https://precisely-bundle-welfare-roommates.trycloudflare.com
 
-آخر تحديث: 2027-01-02 01:57 UTC — تشغيل رقم 53232442272
+آخر تحديث: 2027-01-02 07:17 UTC — تشغيل رقم 53265065318
