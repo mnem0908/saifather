@@ -2,6 +2,6 @@
 
 الرابط الدائم: **https://mnem0908.github.io/saifather/** (يحوّلك تلقائياً إلى الرابط الحالي)
 
-الرابط الحالي المباشر: https://precisely-bundle-welfare-roommates.trycloudflare.com
+الرابط الحالي المباشر: https://equations-forbes-shadow-gonna.trycloudflare.com
 
-آخر تحديث: 2027-01-02 07:17 UTC — تشغيل رقم 53265065318
+آخر تحديث: 2027-01-02 12:38 UTC — تشغيل رقم 53298333926
